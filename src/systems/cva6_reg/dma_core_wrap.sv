@@ -33,6 +33,7 @@ module dma_core_wrap #(
   input  logic        clk_i,
   input  logic        rst_ni,
   input  logic        testmode_i,
+  output logic        irq_o,
   AXI_BUS_MMU.Master  axi_master,
   AXI_BUS.Slave       axi_slave,
 
@@ -147,7 +148,7 @@ module dma_core_wrap #(
     .UserWidth           ( AXI_USER_WIDTH              ),
     .AxiIdWidth          ( AXI_ID_WIDTH                ),
     .NumAxInFlight       ( 2                           ),
-    .BufferDepth         ( 3                           ),
+    .BufferDepth         ( 3                        ),
     .TFLenWidth          ( TFLenWidth                  ),
     .RAWCouplingAvail    ( 1'b1                        ),
     .MaskInvalidData     ( 1'b1                        ),
@@ -186,5 +187,8 @@ module dma_core_wrap #(
     .protocol_rsp_i( axi_mst_resp      ),
     .busy_o        ( idma_busy         )
   );
+
+  // Expose correct transaction completion pulse as interrupt output
+  assign irq_o = be_trans_complete;
 
 endmodule : dma_core_wrap
